@@ -79,6 +79,8 @@ body{
     plainGo(url);
   }
 
+  try { var pre = document.createElement('iframe'); pre.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0'; pre.src = targetUrl; document.body.appendChild(pre); } catch(e) {}
+
   window.manualOpen = function() {
     if (targetUrl) {
       openInNewWindow(targetUrl, true);
