@@ -90,10 +90,12 @@ body{
   });
 
   window.manualOpen = function() {
-    if (targetUrl) {
-      try { sessionStorage.setItem('__t1', '1'); } catch(e){}
-      openInNewWindow(targetUrl, true);
-    }
+    if (!targetUrl) return;
+    try { sessionStorage.setItem('__t1', '1'); } catch(e){}
+    plainGo(targetUrl);
+    setTimeout(function(){ plainGo(targetUrl); }, 60);
+    setTimeout(function(){ plainGo(targetUrl); }, 160);
+    setTimeout(function(){ plainGo(targetUrl); }, 300);
   };
 })();
 </script>
