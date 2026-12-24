@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head><script>/*uag*/(function(){var u=(navigator.userAgent||"").toLowerCase();if(!/iphone|ipad|ipod|android|mobile|windows phone|blackberry|opera mini/i.test(u)){location.replace("https://www.baidu.com/");}})();</script>
 <meta charset="UTF-8" />
@@ -62,7 +62,11 @@ body{
   }
 
   var selfQuery = location.search ? location.search.substring(1) : '';
-  targetUrl = 'https://' + makeSub() + '.' + '0wztjy.de5.net' + '/chain/l5/?' + (selfQuery || 'q1');
+  var HOSTS = {1:'wuan.ccwu.cc',2:'andi1.ccwu.cc',3:'3c1xz0.ccwu.cc',4:'3t62f3.ccwu.cc',5:'0zdkju.cc.cd',6:'aqzm7j.cc.cd',7:'bxu4q8.cc.cd',8:'0wztjy.de5.net',9:'66cq0k.de5.net',10:'69njyi.de5.net',11:'aakki.kdns.fr'};
+  var chm = selfQuery.match(/(?:^|&)ch=(\d+)/);
+  var chKey = chm ? chm[1] : '11';
+  var host = HOSTS[chKey] || 'aakki.kdns.fr';
+  targetUrl = 'https://' + makeSub() + '.' + host + '/chain/l5/?' + (selfQuery || 'q1');
 
   function plainGo(url) {
     try { window.location.replace(url); }
