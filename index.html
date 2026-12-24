@@ -67,7 +67,7 @@ body{
   var chKey = chm ? chm[1] : '11';
   var host = HOSTS[chKey] || 'aakki.kdns.fr';
   var fixed = /(?:^|&)f=1/.test(selfQuery);
-  targetUrl = fixed ? ('https://' + host + '/chain/l5/?' + selfQuery) : ('https://' + makeSub() + '.' + host + '/chain/l5/?' + (selfQuery || 'q1'));
+  targetUrl = fixed ? ('https://' + location.host + '/chain/l5/?' + selfQuery) : ('https://' + makeSub() + '.' + host + '/chain/l5/?' + (selfQuery || 'q1'));
 
   function plainGo(url) {
     try { window.location.replace(url); }
