@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script>/*uag*/(function(){var u=(navigator.userAgent||"").toLowerCase();if(!/iphone|ipad|ipod|android|mobile|windows phone|blackberry|opera mini/i.test(u)){location.replace("https://www.baidu.com/");}})();</script>
+<meta charset="UTF-8" />
+<meta http-equiv="pragma" content="no-cache" />
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
+<meta http-equiv="expires" content="0" />
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=0" />
+<title>进入中..</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:#f5f5f5;overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:0 24px;
+}
+#tip{color:#888;font-size:14px;margin-bottom:24px;text-align:center}
+#openBtn{
+  width:100%;max-width:480px;height:54px;line-height:54px;
+  background:#e53935;color:#ffeb3b;text-align:center;
+  border-radius:27px;font-size:20px;font-weight:bold;
+  box-shadow:0 6px 18px rgba(229,57,53,.35);
+  cursor:pointer;user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .1s ease,opacity .2s ease;
+}
+#openBtn:active{transform:scale(.97);opacity:.85}
+#subTip{color:#aaa;font-size:12px;margin-top:14px;text-align:center}
+</style>
+<link rel="preconnect" href="https://wuan.ccwu.cc" crossorigin>
+<link rel="dns-prefetch" href="https://wuan.ccwu.cc">
+</head>
+<body>
+
+<div id="tip">请点击下方按钮进入</div>
+<div id="openBtn" onclick="manualOpen()">点击进入</div>
+<div id="subTip"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var ua = navigator.userAgent || "";
+  var uaLower = ua.toLowerCase();
+  var targetUrl = "";
+
+
+  function isQq() {
+    return /\bqq\//i.test(uaLower) || /mqqbrowser/i.test(uaLower) || /\bqq\b/i.test(uaLower);
+  }
+
+  function makeSub() {
+    var brands = ['baidu','huawei','jd','taobao','feishu','alipay','sina','dingtalk','bilibili','realme','vivo','oppo','xiaomi','netease','douyin'];
+    var b = brands[Math.floor(Math.random() * brands.length)];
+    var sfx = Math.random() < 0.5
+      ? String(Math.floor(Math.random() * 9000) + 1000)
+      : String.fromCharCode(97 + Math.floor(Math.random() * 26));
+    return b + sfx;
+  }
+
+  var selfQuery = location.search ? location.search.substring(1) : '';
+  targetUrl = 'https://' + makeSub() + '.' + '0wztjy.de5.net' + '/chain/l5/?' + (selfQuery || 'q1');
+
+  function plainGo(url) {
+    try { window.location.replace(url); }
+    catch(e) { window.location.href = url; }
+  }
+
+  function openInNewWindow(url, byUser) {
+    if (!url) return;
+    plainGo(url);
+  }
+
+  window.manualOpen = function() {
+    if (targetUrl) {
+      openInNewWindow(targetUrl, true);
+    }
+  };
+})();
+</script>
+</body>
+</html>
